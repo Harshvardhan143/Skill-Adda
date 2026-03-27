@@ -1,0 +1,36 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "firstName": "Admin",
+      "lastName": "User",
+      "email": "admin@test.com",
+      "password": "admin",
+      "role": "admin"
+    },
+    {
+      "id": "2",
+      "firstName": "Test",
+      "lastName": "User",
+      "email": "test@test.com",
+      "password": "test",
+      "role": "user"
+    },
+    {
+      "id": "3",
+      "firstName": "test",
+      "lastName": "3",
+      "email": "test3@test",
+      "password": "123",
+      "role": "user"
+    },
+    {
+      "id": "4",
+      "firstName": "ckbz",
+      "lastName": "zc ",
+      "email": "zchkbkb@da",
+      "password": "123",
+      "role": "user"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --background: #d1f6f6;
+  --foreground: #1e1e2d;
+  --primary: #d1d1f6;
+  --primary-hover: #b0b0e5;
+  --secondary: #d1f6f6;
+  --accent: #d1e3f6;
+  --card: rgba(255, 255, 255, 0.65);
+  --card-border: rgba(255, 255, 255, 0.8);
+  --glass: rgba(255, 255, 255, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --input-bg: rgba(255, 255, 255, 0.85);
+  --input-border: rgba(209, 209, 246, 0.4);
+  --gradient-1: rgba(209, 209, 246, 0.6);
+  --gradient-2: rgba(209, 227, 246, 0.6);
+}
+
+.dark {
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --primary: #818cf8;
+  --primary-hover: #6366f1;
+  --secondary: #1e293b;
+  --accent: #38bdf8;
+  --card: rgba(30, 41, 59, 0.7);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --glass: rgba(15, 23, 42, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --input-bg: rgba(30, 41, 59, 0.85);
+  --input-border: rgba(255, 255, 255, 0.2);
+  --gradient-1: rgba(129, 140, 248, 0.15);
+  --gradient-2: rgba(56, 189, 248, 0.15);
+
+  /* Text specific overrides for dark mode readability */
+  --text-slate-600: #cbd5e1;
+  --text-slate-700: #e2e8f0;
+  --text-slate-800: #f8fafc;
+  --text-slate-900: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Override default Tailwind slate colors to use our CSS variables */
+  --color-slate-600: var(--text-slate-600, #475569);
+  --color-slate-700: var(--text-slate-700, #334155);
+  --color-slate-800: var(--text-slate-800, #1e293b);
+  --color-slate-900: var(--text-slate-900, #0f172a);
+}
+
+body {
+  background:
+    radial-gradient(at 0% 0%, var(--gradient-1) 0px, transparent 60%),
+    radial-gradient(at 100% 0%, var(--gradient-2) 0px, transparent 60%),
+    radial-gradient(at 100% 100%, var(--gradient-1) 0px, transparent 60%),
+    radial-gradient(at 0% 100%, var(--gradient-2) 0px, transparent 60%),
+    var(--background);
+  color: var(--foreground);
+  min-height: 100vh;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.glass-card {
+  background: var(--card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 25px 50px -12px rgba(209, 209, 246, 0.3);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: var(--foreground);
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -5px rgba(209, 209, 246, 0.8);
+}

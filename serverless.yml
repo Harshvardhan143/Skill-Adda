@@ -1,0 +1,25 @@
+service: nextjs-lambda-learning
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: us-east-1 # Change to your preferred region
+  memorySize: 1024
+  timeout: 30
+  environment:
+    MONGODB_URI: ${env:MONGODB_URI, ''}
+
+# Package the OpenNext compiled function
+package:
+  individually: true
+  patterns:
+    - "!**/*"
+    - ".open-next/server-function/**"
+
+functions:
+  server:
+    handler: .open-next/server-function/index.handler
+    events:
+      - httpApi:
+          path: /{proxy+}
+          method: ANY
